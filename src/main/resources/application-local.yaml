@@ -1,0 +1,15 @@
+
+#server:
+#  port: 8080
+#spring:
+#  datasource:
+#    url: jdbc:postgresql://localhost:5432/app
+#    username: app_user
+#  jpa:
+#    hibernate:
+#      ddl-auto: validate
+
+app:
+  orders:
+    maxAmount: 10000
+    defaultChannel: EMAIL

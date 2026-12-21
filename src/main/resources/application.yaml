@@ -1,0 +1,11 @@
+spring:
+  application:
+    name: order-processor-service
+  profiles:
+    active: local
+
+management:
+  endpoint:
+    health:
+      probes:
+        enabled: true
