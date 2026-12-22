@@ -10,7 +10,7 @@ create table orders
     amount         numeric(19, 2) not null,
     status         varchar(30)    not null,
     channel        varchar(20)    not null,
-    created_at     timestamptz    not null
+    created_at     timestamptz    not null default now()
 );
 
 comment on table orders is 'customer orders';
@@ -23,21 +23,21 @@ comment on column orders.status is 'order status';
 comment on column orders.channel is 'notification channel';
 comment on column orders.created_at is 'creation timestamp';
 
-create table audit_logs
+create table audit_log
 (
     id              uuid primary key,
     order_reference varchar(100),
     event_type      varchar(50) not null,
     details         text        not null,
-    created_at      timestamptz not null
+    created_at      timestamptz not null default now()
 );
 
-comment on table audit_logs is 'order processing audit logs';
-comment on column audit_logs.id is 'log entry id';
-comment on column audit_logs.order_reference is 'order reference id without fk';
-comment on column audit_logs.event_type is 'event type';
-comment on column audit_logs.details is 'event details or failure reason';
-comment on column audit_logs.created_at is 'event timestamp';
+comment on table audit_log is 'order processing audit logs';
+comment on column audit_log.id is 'log entry id';
+comment on column audit_log.order_reference is 'order reference id without fk';
+comment on column audit_log.event_type is 'event type';
+comment on column audit_log.details is 'event details or failure reason';
+comment on column audit_log.created_at is 'event timestamp';
 
 --rollback drop table orders;
---rollback drop table audit_logs;
+--rollback drop table audit_log;

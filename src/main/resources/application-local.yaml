@@ -13,3 +13,11 @@ app:
   orders:
     maxAmount: 10000
     defaultChannel: EMAIL
+
+spring:
+  liquibase:
+    change-log: classpath:db/changelog/db-master.xml
+  datasource:
+    url: jdbc:postgresql://localhost:5432/orders
+    username: postgres
+    password: postgres

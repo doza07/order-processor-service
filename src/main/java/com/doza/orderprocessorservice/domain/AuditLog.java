@@ -19,10 +19,36 @@ public class AuditLog {
     private AuditEventType auditEventType;
     @Column(name = "details")
     private String details;
-    @Column(name = "created_at")
+    @Column(name = "created_at", insertable = false, updatable = false)
     private Instant createdAt;
 
     public AuditLog() {
+    }
+
+    public AuditLog(String orderReference, AuditEventType auditEventType, String details) {
+        this.orderReference = orderReference;
+        this.auditEventType = auditEventType;
+        this.details = details;
+    }
+
+    public UUID getId() {
+        return id;
+    }
+
+    public String getOrderReference() {
+        return orderReference;
+    }
+
+    public AuditEventType getAuditEventType() {
+        return auditEventType;
+    }
+
+    public String getDetails() {
+        return details;
+    }
+
+    public Instant getCreatedAt() {
+        return createdAt;
     }
 
     @Override

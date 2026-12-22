@@ -8,7 +8,7 @@ import java.util.Objects;
 import java.util.UUID;
 
 @Entity
-@Table(name = "order")
+@Table(name = "orders")
 public class Order {
     @Id
     @Column(name = "id")
@@ -24,20 +24,53 @@ public class Order {
     private BigDecimal amount;
     @Column(name = "status")
     private OrderStatus status;
-    @Column(name = "channel_type")
+    @Column(name = "channel")
     private ChannelType channelType;
-    @Column(name = "created_at")
+    @Column(name = "created_at", insertable = false, updatable = false)
     private Instant createdAt;
 
     public Order() {
+    }
+
+    public Order(String customerEmail, String customerPhone, String description, BigDecimal amount, ChannelType channelType) {
+        this.customerEmail = customerEmail;
+        this.customerPhone = customerPhone;
+        this.description = description;
+        this.amount = amount;
+        this.channelType = channelType;
+        this.status = OrderStatus.CREATED;
     }
 
     public UUID getId() {
         return id;
     }
 
+    public String getCustomerEmail() {
+        return customerEmail;
+    }
+
+    public String getCustomerPhone() {
+        return customerPhone;
+    }
+
+    public String getDescription() {
+        return description;
+    }
+
     public BigDecimal getAmount() {
         return amount;
+    }
+
+    public OrderStatus getStatus() {
+        return status;
+    }
+
+    public ChannelType getChannelType() {
+        return channelType;
+    }
+
+    public Instant getCreatedAt() {
+        return createdAt;
     }
 
     @Override

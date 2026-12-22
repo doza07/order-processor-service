@@ -1,0 +1,8 @@
+app:
+  orders:
+    maxAmount: 10000
+    defaultChannel: EMAIL
+
+spring:
+  liquibase:
+    change-log: classpath:db/changelog/db-master.xml
